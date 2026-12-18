@@ -13,5 +13,5 @@ window.FYC_CONFIG = {
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbwhb_3b00OEhtssO754g1_VVHTFcPcm5eKWoH0Jh3zYabHsKwI2ibLWA90jV_IRPhNqSA/exec",
 
   // Show the bundled sample week until the real sheet is connected.
-  demo: false
+  demo: true
 };
