@@ -10,7 +10,7 @@ window.FYC_CONFIG = {
 
   // Google Apps Script Web App URL ending in /exec.
   // Enables automatic ProtonMeet link emails and newsletter collection.
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbyTBk2prs45r29vetgwAb9gl_GFeSzbWCpFktgjpLsB_iBMM13xleRNw5gQ__7UyBcVWQ/exec",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbzieBiPjzfT3fmUmmFPuBfghIIwi9sb9tw8B3iiPxepG44Ftdm9BieGzPhkzz7D_hX2_w/exec",
 
   // Show the bundled sample week until the real sheet is connected.
   demo: true
