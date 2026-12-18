@@ -109,7 +109,16 @@ function handleJoin(params) {
   }
 
   var linkRow = findRecordById_(linksSheet, classId);
-  var protonLink = linkRow ? String(linkRow.record.proton_link || "").trim() : "";
+  var linkRecord = linkRow ? linkRow.record : {};
+  var protonLink = "";
+  var linkKeys = ["proton_link", "protonmeet_link", "link", "meet_link", "url"];
+  for (var k = 0; k < linkKeys.length; k += 1) {
+    var candidate = String(linkRecord[linkKeys[k]] || "").trim();
+    if (candidate) {
+      protonLink = candidate;
+      break;
+    }
+  }
 
   if (!protonLink || !/^https?:\/\//i.test(protonLink)) {
     return jsonResponse({
@@ -150,7 +159,7 @@ function findRecordById_(sheet, wantedId) {
   if (values.length < 2) return null;
 
   var headers = values[0].map(normalizeHeader_);
-  var idIndex = headers.indexOf("id");
+  var idIndex = findColumnIndex_(headers, ["id", "class_id", "classid", "class_code", "code"]);
   if (idIndex === -1) return null;
 
   for (var rowIndex = 1; rowIndex < values.length; rowIndex += 1) {
@@ -182,6 +191,14 @@ function getOrCreateSheet_(spreadsheet, name, headers) {
   }
 
   return sheet;
+}
+
+function findColumnIndex_(headers, candidates) {
+  for (var i = 0; i < candidates.length; i += 1) {
+    var index = headers.indexOf(candidates[i]);
+    if (index !== -1) return index;
+  }
+  return -1;
 }
 
 function normalizeHeader_(value) {
