@@ -201,14 +201,19 @@
     scrollToClassesSection();
   }
 
-  function scrollToClassesSection() {
+    function scrollToClassesSection() {
     if (window.location.hash !== "#this-week") return;
 
     var target = document.getElementById("this-week");
     if (!target) return;
 
     window.requestAnimationFrame(function () {
-      target.scrollIntoView({ block: "start" });
+      var offset =
+        parseFloat(window.getComputedStyle(target).scrollMarginTop) || 0;
+      var targetTop =
+        target.getBoundingClientRect().top + window.pageYOffset - offset;
+
+      window.scrollTo({ top: targetTop, behavior: "smooth" });
     });
   }
 
