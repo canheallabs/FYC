@@ -260,6 +260,7 @@ p {
   align-items: flex-end;
   min-height: 100svh;
   overflow: hidden;
+  overflow: clip;
   background: var(--color-dark);
   color: var(--color-cream);
 }
