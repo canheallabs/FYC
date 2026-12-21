@@ -189,6 +189,7 @@
     });
 
     if (demoNote) demoNote.hidden = !showDemoLabel;
+    scrollToClassesSection();
   }
 
   function renderScheduleEmpty(message) {
@@ -197,6 +198,18 @@
     item.className = "schedule__empty";
     item.textContent = message;
     scheduleList.appendChild(item);
+    scrollToClassesSection();
+  }
+
+  function scrollToClassesSection() {
+    if (window.location.hash !== "#this-week") return;
+
+    var target = document.getElementById("this-week");
+    if (!target) return;
+
+    window.requestAnimationFrame(function () {
+      target.scrollIntoView({ block: "start" });
+    });
   }
 
   function parseDate(value) {
