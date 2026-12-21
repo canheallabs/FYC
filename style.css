@@ -318,6 +318,10 @@ p {
   animation: hero-rise 900ms 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+#this-week {
+  scroll-margin-top: 5rem;
+}
+
 .schedule__label {
   margin-bottom: var(--space-4);
   color: rgba(247, 238, 226, 0.82);
