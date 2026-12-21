@@ -201,7 +201,7 @@
     scrollToClassesSection();
   }
 
-    function scrollToClassesSection() {
+      function scrollToClassesSection() {
     if (window.location.hash !== "#this-week") return;
 
     var target = document.getElementById("this-week");
